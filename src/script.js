@@ -164,7 +164,7 @@ function mostrarDigimon(digimon) {
         "01 / 01";
 }
 
-// ABRIR RESULTADO
+// abrir resultado
 
 function abrirResultado(digimon) {
 
@@ -303,6 +303,8 @@ const listaDigimons = document.getElementById("listaDigimons");
 const btnVoltarLista = document.getElementById("btnVoltarLista");
 const gradeDigimons = document.getElementById("gradeDigimons");
 const totalDigimons = document.getElementById("totalDigimons");
+const ordenarDigimons = document.getElementById("ordenarDigimons");
+let listaCarregada = [];
 
 async function buscarTodosDigimons() {
 
@@ -322,10 +324,15 @@ async function buscarTodosDigimons() {
 
         const dados = await resposta.json();
 
-        mostrarTodosDigimons(dados.content);
+        // A API retorna uma página por requisição. A ordenação será feita
+        // sobre os registros desta página que foram carregados no navegador.
+        listaCarregada = Array.isArray(dados.content) ? dados.content : [];
+        ordenarListaDigimons();
 
-        totalDigimons.textContent =
-            dados.content.length + " Digimons encontrados";
+        const totalApi = dados.pageable?.totalElements ?? dados.totalElements;
+        totalDigimons.textContent = totalApi
+            ? `${listaCarregada.length} de ${totalApi} Digimons carregados (página atual)`
+            : `${listaCarregada.length} Digimons carregados`;
 
     } catch (erro) {
 
@@ -333,6 +340,25 @@ async function buscarTodosDigimons() {
             "Não foi possível carregar os Digimons. Tente novamente.";
 
     }
+}
+
+function ordenarListaDigimons() {
+    const criterio = ordenarDigimons.value;
+    // slice() cria uma cópia e preserva a ordem original recebida da API.
+    const listaOrdenada = listaCarregada.slice();
+
+    if (criterio === "nome") {
+        listaOrdenada.sort((a, b) =>
+            String(a.name).localeCompare(String(b.name), "pt-BR", {
+                sensitivity: "base",
+                numeric: true
+            })
+        );
+    } else if (criterio === "id") {
+        listaOrdenada.sort((a, b) => Number(a.id) - Number(b.id));
+    }
+
+    mostrarTodosDigimons(listaOrdenada);
 }
 
 function mostrarTodosDigimons(lista) {
@@ -363,6 +389,8 @@ function mostrarTodosDigimons(lista) {
     });
 
 }
+
+ordenarDigimons.addEventListener("change", ordenarListaDigimons);
 
 btnVerTodos.addEventListener("click", function() {
 

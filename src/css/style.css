@@ -1,4 +1,4 @@
-* {
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -7,7 +7,7 @@
 :root {
     --rosa: #ff3f91;
     --rosa-claro: #ff9ac7;
-    --rosa-escuro: #9b1e5d;
+    --rosa-escuro: #9b1e5;
     --fundo: #110711;
     --painel: rgba(17, 7, 17, 0.94);
     --texto: #f9e8f2;
@@ -15,12 +15,17 @@
 }
 
 body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
     min-height: 100vh;
     font-family: "Courier New", monospace;
     color: var(--texto);
     background:
         linear-gradient(rgba(40, 0, 25, 0.48), rgba(15, 0, 12, 0.72)),
-        url("../fundo.png") center / cover fixed;
+        url("../assets/fundo.png") center / cover fixed;
     overflow-x: hidden;
 }
 
@@ -579,3 +584,32 @@ footer {
     }
 }
 
+
+/* controles de ordenacao */
+.controles-ordenacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0 12px;
+    color: var(--rosa-claro);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.controles-ordenacao select {
+    padding: 11px 14px;
+    border: 1px solid var(--rosa);
+    border-radius: 7px;
+    background: #170b19;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.controles-ordenacao select:focus {
+    outline: 2px solid var(--rosa-claro);
+    outline-offset: 2px;
+}

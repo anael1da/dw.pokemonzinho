@@ -12,7 +12,7 @@
     <div class="scanlines"></div>
 
     <main>
-        <!-- PÁGINA INICIAL -->
+        <!-- pagina inicial -->
         <section class="inicio" id="inicio">
             <div class="painel">
                 <div class="decoracao topo"></div>
@@ -52,7 +52,7 @@
                 </button>
 
                 <p class="dica">
-                    Tente: Agumon/1, Gabumon/16, Patamon/98 ou Tentomon/85
+                    Tente: Agumon, Gabumon, Patamon ou Tentomon
                 </p>
 
                 <p class="erro" id="mensagemErro"></p>
@@ -61,7 +61,7 @@
             </div>
         </section>
 
-        <!-- LISTA DE TODOS OS DIGIMONS -->
+        <!-- lista de todos os digimons -->
         <section class="lista-digimons" id="listaDigimons">
 
             <div class="topo-resultado">
@@ -69,10 +69,19 @@
             ← VOLTAR
                 </button>
 
-        <span class="status">● DATABASE ONLINE</span>
+        <span class="status"> DATABASE ONLINE</span>
             </div>
 
                 <h2>TODOS OS DIGIMONS</h2>
+
+                <div class="controles-ordenacao">
+                    <label for="ordenarDigimons">ORDENAR POR:</label>
+                    <select id="ordenarDigimons">
+                        <option value="original">Ordem da API</option>
+                        <option value="nome">Nome (A–Z)</option>
+                        <option value="id">ID (menor para maior)</option>
+                    </select>
+                </div>
 
                 <p id="totalDigimons">Carregando banco de dados...</p>
 
@@ -80,12 +89,12 @@
 
         </section>
 
-        <!-- CARTÃO DO DIGIMON -->
+        <!-- cartão do digimon -->
         <section class="resultado" id="resultado">
 
             <div class="topo-resultado">
                 <button class="voltar" id="btnVoltar">← VOLTAR</button>
-                <span class="status">● DATABASE ONLINE</span>
+                <span class="status"> DATABASE ONLINE</span>
             </div>
 
             <article class="cartao">
