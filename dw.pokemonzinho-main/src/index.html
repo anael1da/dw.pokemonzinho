@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -12,12 +13,12 @@
     <div class="scanlines"></div>
 
     <main>
+
         <!-- pagina inicial -->
         <section class="inicio" id="inicio">
             <div class="painel">
-                <div class="decoracao topo"></div>
 
-                <p class="mini-titulo">DIGITAL DATABASE // 001</p>
+                <p class="mini-titulo">DIGITAL DATABASE //</p>
 
                 <h1>DIGI ANALYZER</h1>
 
@@ -41,14 +42,18 @@
                     <input
                         type="number"
                         id="campoPesquisaId"
-                        placeholder="Digite o id de um Digimon..."
+                        placeholder="Digite o ID de um Digimon..."
                         autocomplete="off"
                     >
                     <button id="btnPesquisarId">PESQUISAR</button>
                 </div>
 
                 <button id="btnVerTodos" class="btn-ver-todos">
-                    VER TODOS OS DIGIMON ↓
+                    VER TODOS OS DIGIMONS ↓
+                </button>
+
+                <button id="btnSurpreenda" class="btn-ver-todos">
+                    ME SURPREENDA
                 </button>
 
                 <p class="dica">
@@ -57,115 +62,184 @@
 
                 <p class="erro" id="mensagemErro"></p>
 
-                <div class="decoracao baixo"></div>
             </div>
         </section>
 
-        <!-- lista de todos os digimons -->
+        <!-- lista de digimons -->
         <section class="lista-digimons" id="listaDigimons">
 
             <div class="topo-resultado">
                 <button class="voltar" id="btnVoltarLista">
-            ← VOLTAR
+                    ← VOLTAR
                 </button>
 
-        <span class="status"> DATABASE ONLINE</span>
+                <span class="status">DATABASE ONLINE</span>
             </div>
 
-                <h2>TODOS OS DIGIMONS</h2>
+            <h2 id="tituloLista">TODOS OS DIGIMONS</h2>
 
-                <div class="controles-ordenacao">
-                    <label for="ordenarDigimons">ORDENAR POR:</label>
-                    <select id="ordenarDigimons">
-                        <option value="original">Ordem da API</option>
-                        <option value="nome">Nome (A–Z)</option>
-                        <option value="id">ID (menor para maior)</option>
-                    </select>
+            <details class="painel-filtros">
+                <summary>FILTROS E ORDENAÇÃO</summary>
+
+                <div class="opcoes-filtros">
+
+                    <div>
+                        <label for="ordenarDigimons">ORDENAR POR:</label>
+                        <select id="ordenarDigimons">
+                            <option value="original">Ordem da API</option>
+                            <option value="nome">Nome (A–Z)</option>
+                            <option value="id">ID (menor para maior)</option>
+                            <option value="nivel">Nível</option>
+                            <option value="release">Lançamento</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filtrarNivel">FILTRAR POR NÍVEL:</label>
+                        <select id="filtrarNivel">
+                            <option value="">Todos os níveis</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filtrarAtributo">FILTRAR POR ATRIBUTO:</label>
+                        <select id="filtrarAtributo">
+                            <option value="">Todos os atributos</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filtrarTipo">FILTRAR POR TIPO:</label>
+                        <select id="filtrarTipo">
+                            <option value="">Todos os tipos</option>
+                        </select>
+                    </div>
+
                 </div>
+            </details>
 
-                <p id="totalDigimons">Carregando banco de dados...</p>
+            <p id="totalDigimons">Carregando banco de dados...</p>
 
-              <div class="grade-digimons" id="gradeDigimons"></div>
+            <div class="grade-digimons" id="gradeDigimons"></div>
+
+            <div class="navegacao paginas">
+                <button id="paginaAnterior">ANTERIOR</button>
+                <span id="contadorPagina">Página 1</span>
+                <button id="paginaProxima">PRÓXIMA</button>
+            </div>
 
         </section>
 
-        <!-- cartão do digimon -->
+        <!-- perfil do digimon -->
         <section class="resultado" id="resultado">
 
             <div class="topo-resultado">
                 <button class="voltar" id="btnVoltar">← VOLTAR</button>
-                <span class="status"> DATABASE ONLINE</span>
+                <span class="status">DATABASE ONLINE</span>
             </div>
 
             <article class="cartao">
 
                 <div class="imagem-area">
+
                     <span class="numero" id="idDigimon">ID: #001</span>
 
-                    <img id="imagemDigimon"
-                         src="https://digimon-api.com/images/digimon/agumon.jpg"
-                         alt="Agumon">
+                    <img
+                        id="imagemDigimon"
+                        src=""
+                        alt="Imagem do Digimon"
+                    >
 
                     <div class="linha"></div>
+
                 </div>
 
                 <div class="informacoes">
 
                     <p class="categoria">DIGIMON PROFILE</p>
-                    <h2 id="nomeDigimon">Agumon</h2>
+
+                    <h2 id="nomeDigimon">Digimon</h2>
+
+                    <div class="idioma idioma-perfil">
+                        <label for="idioma">IDIOMA:</label>
+                        <select id="idioma">
+                            <option value="pt">Português</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
 
                     <p class="descricao" id="descricaoDigimon">
-                        Um Digimon réptil com aparência semelhante a um pequeno dinossauro.
-                        É conhecido por sua coragem e por seus ataques de fogo.
+                        Carregando descrição...
                     </p>
 
                     <div class="dados">
+
                         <div class="dado">
                             <span>TIPO</span>
-                            <strong id="tipoDigimon">Réptil</strong>
+                            <strong id="tipoDigimon">Não informado</strong>
                         </div>
 
                         <div class="dado">
                             <span>ÁREAS</span>
-                            <strong id="areasDigimon">Ilha File</strong>
+                            <strong id="areasDigimon">Não informado</strong>
                         </div>
 
                         <div class="dado">
                             <span>NÍVEL</span>
-                            <strong id="nivelDigimon">Novato</strong>
+                            <strong id="nivelDigimon">Não informado</strong>
                         </div>
+
+                        <div class="dado">
+                            <span>ATRIBUTO</span>
+                            <strong id="atributoDigimon">Não informado</strong>
+                        </div>
+
+                        <div class="dado">
+                            <span>LANÇAMENTO</span>
+                            <strong id="releaseDigimon">Não informado</strong>
+                        </div>
+
                     </div>
 
                     <div class="habilidades">
+
                         <div class="titulo-habilidade">
                             <span></span>
                             <h3>HABILIDADES</h3>
                         </div>
 
                         <div class="habilidade">
-                            <strong id="habilidade1">Pepper Breath</strong>
-                            <p id="descHabilidade1">
-                                Lança uma poderosa rajada de fogo pela boca.
-                            </p>
+                            <strong id="habilidade1">Não informado</strong>
+                            <p id="descHabilidade1"></p>
                         </div>
 
                         <div class="habilidade">
-                            <strong id="habilidade2">Claw Attack</strong>
-                            <p id="descHabilidade2">
-                                Ataque realizado utilizando suas garras.
-                            </p>
+                            <strong id="habilidade2">Não informado</strong>
+                            <p id="descHabilidade2"></p>
                         </div>
+
+                    </div>
+
+                    <div class="navegacao">
+                        <button id="btnAnterior">ANTERIOR</button>
+                        <span id="contador">01 / 01</span>
+                        <button id="btnProximo">PRÓXIMO</button>
                     </div>
 
                 </div>
+
             </article>
 
-
         </section>
+
     </main>
 
-    
+    <footer>
+        <span>DIGI ANALYZER</span>
+        <span>DIGITAL DATABASE</span>
+    </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
