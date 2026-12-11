@@ -1,5 +1,5 @@
 # DIGI ANALYZER
-
+teste
 ## Contextualização
 
 O *Digi Analyzer* é um site desenvolvido com o objetivo de reunir informações sobre os Digimons em um só lugar, por meio de cartões que apresentam seus respectivos dados. A plataforma busca facilitar a pesquisa e a exploração desse universo, atendendo tanto aos fãs da franquia quanto às pessoas que desejam conhecê-la.

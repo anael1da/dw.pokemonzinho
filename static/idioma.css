@@ -1,0 +1,26 @@
+/* IDIOMA */
+
+.idioma {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    color: var(--rosa-claro);
+    font-size: 12px;
+}
+
+.idioma-perfil {
+    justify-content: flex-start;
+    margin: 0 0 18px;
+}
+
+.idioma select {
+    padding: 8px;
+    border: 1px solid var(--rosa);
+    border-radius: 6px;
+    background: #170b19;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+}

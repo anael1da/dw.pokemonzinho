@@ -1,0 +1,97 @@
+/* ORGANIZAR E FILTRAR */
+
+.painel-filtros {
+    width: 100%;
+    margin: 22px 0 12px;
+    border: 1px solid var(--rosa-escuro);
+    border-radius: 10px;
+    background: rgba(17, 7, 17, 0.94);
+    overflow: hidden;
+}
+
+.painel-filtros summary {
+    padding: 17px;
+    color: var(--rosa-claro);
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    list-style: none;
+    transition: 0.3s;
+}
+
+.painel-filtros summary::-webkit-details-marker {
+    display: none;
+}
+
+.painel-filtros summary::after {
+    content: " +";
+    color: var(--rosa);
+    font-size: 18px;
+}
+
+.painel-filtros[open] summary::after {
+    content: " −";
+}
+
+.painel-filtros summary:hover {
+    background: rgba(255, 63, 145, 0.10);
+}
+
+.opcoes-filtros {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 18px;
+    border-top: 1px solid #4f1937;
+}
+
+.opcoes-filtros div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.opcoes-filtros label {
+    color: var(--rosa-claro);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.opcoes-filtros select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--rosa-escuro);
+    border-radius: 7px;
+    background: #170b19;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.opcoes-filtros select:focus,
+.idioma select:focus {
+    outline: 2px solid var(--rosa-claro);
+    outline-offset: 2px;
+}
+
+.paginas {
+    margin: 30px 0;
+}
+
+/* RODAPE */
+
+footer {
+    min-height: 64px;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #4c1735;
+    background: rgba(10, 3, 9, 0.92);
+    color: #8d7283;
+    font-size: 10px;
+    letter-spacing: 2px;
+}

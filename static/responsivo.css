@@ -1,0 +1,98 @@
+/* RESPONSIVO */
+
+@media (max-width: 800px) {
+    main {
+        justify-content: center;
+    }
+
+    .painel {
+        padding: 45px 25px;
+    }
+
+    .pesquisa {
+        flex-direction: column;
+        border: none;
+        gap: 10px;
+        background: transparent;
+    }
+
+    .lupa {
+        display: none;
+    }
+
+    .pesquisa input {
+        width: 100%;
+        border: 1px solid var(--rosa-escuro);
+        border-radius: 8px;
+    }
+
+    .pesquisa button {
+        width: 100%;
+        padding: 17px;
+        border-radius: 8px;
+    }
+
+    .cartao {
+        grid-template-columns: 1fr;
+    }
+
+    .imagem-area {
+        min-height: 350px;
+        border-right: none;
+        border-bottom: 1px solid var(--rosa-escuro);
+    }
+
+    .informacoes {
+        padding: 30px 22px;
+    }
+
+    .dados {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    main {
+        padding: 30px 12px;
+    }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+
+    .subtitulo {
+        font-size: 15px;
+    }
+
+    .topo-resultado {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .status {
+        font-size: 9px;
+    }
+
+    .navegacao {
+        gap: 8px;
+    }
+
+    .navegacao button {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .grade-digimons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .opcoes-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
