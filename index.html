@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digi Analyzer</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
@@ -31,33 +31,22 @@
                     <input
                         type="text"
                         id="campoPesquisa"
-                        placeholder="Digite o nome de um Digimon..."
+                        placeholder="Digite o nome ou ID de um Digimon..."
                         autocomplete="off"
                     >
                     <button id="btnPesquisar">PESQUISAR</button>
                 </div>
 
-                <div class="pesquisa">
-                    <span class="lupa">⌕</span>
-                    <input
-                        type="number"
-                        id="campoPesquisaId"
-                        placeholder="Digite o ID de um Digimon..."
-                        autocomplete="off"
-                    >
-                    <button id="btnPesquisarId">PESQUISAR</button>
-                </div>
-
                 <button id="btnVerTodos" class="btn-ver-todos">
-                    VER TODOS OS DIGIMONS ↓
+                    VER TODOS OS DIGIMONS
                 </button>
 
                 <button id="btnSurpreenda" class="btn-ver-todos">
-                    ME SURPREENDA
+                    ME SURPREENDA!
                 </button>
 
                 <p class="dica">
-                    Tente: Agumon, Gabumon, Patamon ou Tentomon
+                    Tente: Agumon/1, Gabumon/16, Patamon/98 ou Tentomon/85
                 </p>
 
                 <p class="erro" id="mensagemErro"></p>
@@ -239,7 +228,9 @@
         <span>DIGITAL DATABASE</span>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="js/pesquisa.js"></script>
+    <script src="js/card.js"></script>
+    <script src="js/filtros.js"></script>
 
 </body>
 </html>
